@@ -163,8 +163,8 @@ router.get('/products', async (req, res) => {
 
 // Add a new product
 router.post('/products', async (req, res) => {
-  const { name, details, price, category_id, image_url, stock } = req.body;
-  if (!name || !price || !category_id || !image_url || !stock) {
+  const { name, details, price, mrp, category_id, image_url, stock } = req.body;
+  if (!name || !price || !mrp|| !category_id || !image_url || !stock) {
     return res.status(400).json({ msg: 'Name, price, category ID, image URL, and stock are required' });
   }
 
@@ -176,7 +176,7 @@ router.post('/products', async (req, res) => {
     }
 
     await db.execute(
-      'INSERT INTO products (name, details, price, category_id, image_url, stock) VALUES (?, ?, ?, ?, ?, ?)',
+      'INSERT INTO products (name, details, price, mrp, category_id, image_url, stock) VALUES (?, ?, ?, ?, ?, ?, ?)',
       [name, details || null, price, category_id, image_url, stock]
     );
     res.status(201).json({ msg: 'Product added successfully' });
@@ -188,11 +188,11 @@ router.post('/products', async (req, res) => {
 
 // Update a product
 router.put('/products/:id', async (req, res) => {
-  const { name, details, price, category_id, image_url, stock } = req.body;
+  const { name, details, price, mrp, category_id, image_url, stock } = req.body;
   const { id } = req.params;
 
-  if (!name || !price || !category_id || !image_url || !stock) {
-    return res.status(400).json({ msg: 'Name, price, category ID, image URL, and stock are required' });
+  if (!name || !price || !mrp || !category_id || !image_url || !stock) {
+    return res.status(400).json({ msg: 'Name, price, mrp, category ID, image URL, and stock are required' });
   }
 
   try {
@@ -203,8 +203,8 @@ router.put('/products/:id', async (req, res) => {
     }
 
     const [result] = await db.execute(
-      'UPDATE products SET name = ?, details = ?, price = ?, category_id = ?, image_url = ?, stock = ? WHERE id = ?',
-      [name, details || null, price, category_id, image_url, stock, id]
+      'UPDATE products SET name = ?, details = ?, price = ?, mrp = ?, category_id = ?, image_url = ?, stock = ? WHERE id = ?',
+      [name, details || null, price, mrp, category_id, image_url, stock, id]
     );
     if (result.affectedRows === 0) {
       return res.status(404).json({ msg: 'Product not found' });
